@@ -1,0 +1,142 @@
+[
+  {
+    "user_question": "¿Cómo doy de alta a un empleado nuevo?",
+    "system_answer": "Para dar de alta a un empleado nuevo:\n\n- Ve a: Personal > Empleados > Nuevo ingreso.\n- Campos obligatorios: nombre legal completo, documento de identidad, fecha de ingreso, cargo, centro de costo y tipo de contrato.\n- Si el empleado tendrá acceso a la plataforma: asignar un correo corporativo único.\n- La invitación de acceso se envía automáticamente a las 08:00 hora local del día de ingreso (no al momento de la creación del registro).",
+    "chunks_related": [
+      {
+        "content": "2. ONBOARDING E INCORPORACIÓN DE EMPLEADOS\n\n¿Cómo doy de alta a un empleado nuevo?\nDesde Personal > Empleados > Nuevo ingreso. Los campos obligatorios son nombre legal completo, documento de identidad, fecha de ingreso, cargo, centro de costo y tipo de contrato. Si el empleado tendrá acceso a la plataforma, se requiere además un correo corporativo único. El sistema envía la invitación de acceso automáticamente a las 08:00 hora local del día de ingreso, no en el momento de la creación del registro.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 0.4573063850402832
+      },
+      {
+        "content": "¿El empleado puede completar su información por sí mismo?\nSí, mediante el portal de autoservicio. El administrador define qué campos son editables por el empleado y cuáles quedan bloqueados. Los cambios en datos sensibles —cuenta bancaria, dirección fiscal, beneficiarios— entran en estado \"pendiente de aprobación\" y requieren validación de Recursos Humanos antes de impactar la nómina.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 0.8713345527648926
+      },
+      {
+        "content": "¿Qué es un flujo de onboarding?\nEs una secuencia de tareas automáticas que se disparan a partir de la fecha de ingreso. Puede incluir firma de documentos, entrega de equipos, asignación de mentor y cursos de inducción. Se configuran plantillas distintas por país, departamento o tipo de contrato. Una tarea puede asignarse al empleado, a su jefe directo o a un área responsable como TI o Seguridad.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 0.9717614650726318
+      },
+      {
+        "content": "¿El empleado conserva acceso a sus recibos después de salir?\nSí, si la organización habilita el acceso extendido. En ese caso el ex empleado mantiene una cuenta de alcance reducido durante 24 meses, con acceso únicamente a sus recibos de pago y certificados laborales históricos.\n\n¿Se puede reactivar a un empleado que regresa?\nSí. La reincorporación conserva el historial previo y crea un nuevo periodo de vinculación. La antigüedad para efectos de acumulación de beneficios puede configurarse como continua o reiniciada, según la política de la organización.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 1.0258151292800903
+      },
+      {
+        "content": "14. SALIDA DE EMPLEADOS Y OFFBOARDING\n\n¿Qué ocurre al registrar la salida de un empleado?\nSe dispara el flujo de offboarding configurado: revocación de accesos, devolución de equipos, entrevista de salida y liquidación. El acceso del empleado a la plataforma se revoca a las 23:59 del último día laboral, salvo que se habilite el acceso extendido al portal de recibos.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 1.0541719198226929
+      }
+    ],
+    "evaluation": {
+      "score": 9,
+      "justification": "La respuesta se alinea exactamente con el chunk [1]: indica la ruta, los campos obligatorios y que la invitación de acceso se envía a las 08:00 hora local del día de ingreso. Es precisa y suficiente dentro de los límites de los chunks proporcionados, sin añadir información no respaldada."
+    }
+  },
+  {
+    "user_question": "¿Cómo se protegen los datos de la plataforma?",
+    "system_answer": "- En tránsito: TLS 1.3.\n- En reposo: cifrado AES-256.\n- Contraseñas: hashing bcrypt (nunca en texto plano).\n- Respaldos: incrementales cada hora y completos cada 24 horas; retención de 35 días.\n- Ubicación de datos: en centros de datos de la región contratada (Estados Unidos, Unión Europea o Sudamérica). La región se elige al implementar y no se puede cambiar sin migración asistida (5–10 días hábiles).\n- Cumplimiento y auditoría: SOC 2 Tipo II e ISO/IEC 27001; acuerdos de tratamiento de datos alineados con GDPR y legislación local; informe de auditoría disponible bajo NDA a solicitud.\n- Aislamiento de datos: modelo multi-tenant con aislamiento lógico por organización.\n- Gestión de cambios de datos sensibles: cambios como cuenta bancaria, dirección fiscal o beneficiarios requieren aprobación de Recursos Humanos antes de impactar la nómina.",
+    "chunks_related": [
+      {
+        "content": "¿Cómo se protegen los datos?\nLos datos se cifran en tránsito con TLS 1.3 y en reposo con AES-256. Las contraseñas se almacenan con hashing bcrypt y nunca en texto plano. Los respaldos se realizan de forma incremental cada hora y completa cada 24 horas, con retención de 35 días.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 0.5675767064094543
+      },
+      {
+        "content": "8. SEGURIDAD DE LA INFORMACIÓN Y PRIVACIDAD\n\n¿Dónde se almacenan los datos?\nEn centros de datos de la región contratada: Estados Unidos (us-east), Unión Europea (eu-central) o Sudamérica (sa-east). La región se elige durante la implementación y no puede modificarse después sin un proceso de migración asistida, que toma entre cinco y diez días hábiles.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 0.8923696279525757
+      },
+      {
+        "content": "¿NovaHR cumple con normativas de protección de datos?\nLa plataforma cuenta con certificación SOC 2 Tipo II e ISO/IEC 27001, y ofrece acuerdos de tratamiento de datos alineados con GDPR y con la legislación local de protección de datos personales de los países donde opera. El informe de auditoría más reciente se entrega bajo acuerdo de confidencialidad a solicitud del cliente.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 0.9608989357948303
+      },
+      {
+        "content": "La plataforma opera bajo un modelo multi-tenant con aislamiento lógico de datos por organización. Las actualizaciones de producto se despliegan cada dos semanas, los martes entre las 02:00 y las 04:00 UTC. Las ventanas de mantenimiento programado se anuncian con siete días de anticipación en status.novahr.com y por correo a los administradores de la cuenta.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 0.9963092803955078
+      },
+      {
+        "content": "¿El empleado puede completar su información por sí mismo?\nSí, mediante el portal de autoservicio. El administrador define qué campos son editables por el empleado y cuáles quedan bloqueados. Los cambios en datos sensibles —cuenta bancaria, dirección fiscal, beneficiarios— entran en estado \"pendiente de aprobación\" y requieren validación de Recursos Humanos antes de impactar la nómina.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 1.1371214389801025
+      }
+    ],
+    "evaluation": {
+      "score": 9,
+      "justification": "La respuesta cubre las medidas de protección respaldadas por los chunks (transmisión y reposo, hashing de contraseñas, backups, ubicación de datos, cumplimiento, aislamiento multi-tenant y gobernanza de cambios sensibles) y no introduce información no respaldada; es completa y precisa respecto a las fuentes proporcionadas."
+    }
+  },
+  {
+    "user_question": "¿Cuál es el límite de solicitudes de la API pública?",
+    "system_answer": "El límite es de 600 solicitudes por minuto por organización en el plan Business y 3.000 solicitudes por minuto por organización en el plan Enterprise.",
+    "chunks_related": [
+      {
+        "content": "¿Existe una API pública?\nSí, una API REST versionada con autenticación por token de portador. El límite de uso es de 600 solicitudes por minuto por organización en el plan Business y 3.000 en Enterprise. Las respuestas paginadas devuelven un máximo de 100 registros por página. Las versiones obsoletas de la API se mantienen operativas durante doce meses después del anuncio de descontinuación.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 0.6446334719657898
+      },
+      {
+        "content": "¿Se puede solicitar medio día?\nSí, siempre que la política tenga habilitada la granularidad de media jornada. Las políticas configuradas en horas permiten solicitudes desde una hora. La granularidad no puede cambiarse una vez que existen solicitudes registradas en el periodo activo.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 1.1537258625030518
+      },
+      {
+        "content": "¿Cuáles son los tiempos de respuesta comprometidos?\nSeveridad 1, plataforma caída o nómina bloqueada: primera respuesta en 1 hora, atención continua 24/7. Severidad 2, función crítica degradada: 4 horas hábiles. Severidad 3, consulta o error menor: 1 día hábil. Severidad 4, solicitud de mejora: 3 días hábiles. El horario hábil de soporte es de lunes a viernes, de 07:00 a 20:00 hora de Bogotá.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 1.2788493633270264
+      },
+      {
+        "content": "¿Se pueden recibir notificaciones automáticas de eventos?\nSí, mediante webhooks. Se pueden suscribir eventos como creación de empleado, aprobación de ausencia, cierre de nómina y baja de empleado. Si el endpoint del cliente no responde con código 2xx, el sistema reintenta con retroceso exponencial hasta cinco veces durante 24 horas.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 1.292103886604309
+      },
+      {
+        "content": "¿Qué disponibilidad garantiza el contrato?\nEl acuerdo de nivel de servicio establece una disponibilidad mensual del 99,9% para los planes Business y Enterprise, excluyendo el mantenimiento programado. Si el incumplimiento se sostiene, el cliente puede solicitar créditos de servicio dentro de los 30 días siguientes al cierre del mes afectado.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 1.2999752759933472
+      }
+    ],
+    "evaluation": {
+      "score": 10,
+      "justification": "Las chunks relevantes [1] especifican exactamente los límites (600 por minuto por organización en Business y 3,000 por minuto por organización en Enterprise); la respuesta está directamente basada en esas afirmaciones y no introduce información no respaldada."
+    }
+  },
+  {
+    "user_question": "¿Qué pasa con mis datos si cancelo el servicio?",
+    "system_answer": "Al cancelar el servicio, tienes 60 días desde la finalización del contrato para exportar tus datos: la información se entrega en formato CSV y los documentos en un archivo comprimido. Transcurrido ese plazo, los datos se eliminan de forma irreversible de los sistemas productivos en un máximo de 30 días adicionales, y de los respaldos al vencer el ciclo de retención de 35 días.",
+    "chunks_related": [
+      {
+        "content": "¿Cómo cancelo el servicio?\nCon solicitud escrita del contacto contractual y 30 días de preaviso. Al finalizar el contrato, el cliente dispone de 60 días para exportar toda su información en formato CSV y los documentos en un archivo comprimido. Transcurrido ese plazo, los datos se eliminan de forma irreversible de los sistemas productivos en un máximo de 30 días adicionales, y de los respaldos al vencer el ciclo de retención de 35 días.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 0.6833288669586182
+      },
+      {
+        "content": "¿Se puede cambiar de plan a mitad de contrato?\nSí. La mejora de plan aplica de inmediato y se cobra prorrateada. La reducción de plan aplica al inicio del siguiente ciclo de facturación y puede implicar la pérdida de funcionalidades como roles personalizados o inicio de sesión único.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 1.0984303951263428
+      },
+      {
+        "content": "¿Qué métodos de pago se aceptan?\nTarjeta de crédito, débito automático y transferencia bancaria con factura a 30 días para contratos anuales. Los contratos anuales pagados por adelantado reciben un descuento del 15% frente a la facturación mensual.\n\n¿Qué pasa si un pago falla?\nEl sistema reintenta el cobro los días 3, 7 y 14 después del vencimiento. A partir del día 21 la cuenta pasa a modo de solo lectura: los empleados pueden consultar información, pero no se pueden ejecutar cierres de nómina ni crear registros nuevos. La suspensión total ocurre a los 45 días.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 1.1145565509796143
+      },
+      {
+        "content": "¿Qué disponibilidad garantiza el contrato?\nEl acuerdo de nivel de servicio establece una disponibilidad mensual del 99,9% para los planes Business y Enterprise, excluyendo el mantenimiento programado. Si el incumplimiento se sostiene, el cliente puede solicitar créditos de servicio dentro de los 30 días siguientes al cierre del mes afectado.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 1.1319429874420166
+      },
+      {
+        "content": "¿Cómo se protegen los datos?\nLos datos se cifran en tránsito con TLS 1.3 y en reposo con AES-256. Las contraseñas se almacenan con hashing bcrypt y nunca en texto plano. Los respaldos se realizan de forma incremental cada hora y completa cada 24 horas, con retención de 35 días.",
+        "source": "C:\\Users\\aleja\\OneDrive\\Escritorio\\Others\\henry-ai-course-projects\\M2-PI\\data\\faq_document.txt",
+        "score": 1.1413826942443848
+      }
+    ],
+    "evaluation": {
+      "score": 10,
+      "justification": "La respuesta corresponde exactamente al chunk [1]: indica 60 días para exportar (CSV y archivo comprimido) y la eliminación irreversible de los datos en producción dentro de 30 días más y de los respaldos al vencer la retención de 35 días; no introduce información no respaldada."
+    }
+  }
+]

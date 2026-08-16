@@ -1,0 +1,11 @@
+docx2txt
+pypdf
+langchain
+langchain-openai
+langchain-community
+langchain-chroma
+langchain-text-splitters
+chromadb
+pydantic
+python-dotenv
+pytest

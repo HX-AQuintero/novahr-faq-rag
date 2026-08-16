@@ -1,0 +1,193 @@
+NOVAHR — BASE DE CONOCIMIENTO INTERNA
+Preguntas Frecuentes de Soporte al Cliente
+Versión 4.2 — Última actualización: 12 de marzo de 2026
+Documento de uso interno para agentes de soporte y sistemas automatizados de atención.
+
+
+1. ACERCA DE LA PLATAFORMA
+
+NovaHR es una plataforma SaaS de gestión de capital humano dirigida a empresas de entre 25 y 5.000 empleados. La plataforma agrupa seis módulos: Personal, Nómina, Ausencias, Desempeño, Reclutamiento y Analítica. Cada módulo se activa de forma independiente desde el panel de administración y se factura por empleado activo al mes.
+
+La plataforma opera bajo un modelo multi-tenant con aislamiento lógico de datos por organización. Las actualizaciones de producto se despliegan cada dos semanas, los martes entre las 02:00 y las 04:00 UTC. Las ventanas de mantenimiento programado se anuncian con siete días de anticipación en status.novahr.com y por correo a los administradores de la cuenta.
+
+NovaHR está disponible en español, inglés y portugués. El idioma de la interfaz se configura por usuario en Perfil > Preferencias, mientras que el idioma de las plantillas de correo automático se define a nivel organizacional en Configuración > Comunicaciones.
+
+
+2. ONBOARDING E INCORPORACIÓN DE EMPLEADOS
+
+¿Cómo doy de alta a un empleado nuevo?
+Desde Personal > Empleados > Nuevo ingreso. Los campos obligatorios son nombre legal completo, documento de identidad, fecha de ingreso, cargo, centro de costo y tipo de contrato. Si el empleado tendrá acceso a la plataforma, se requiere además un correo corporativo único. El sistema envía la invitación de acceso automáticamente a las 08:00 hora local del día de ingreso, no en el momento de la creación del registro.
+
+¿Puedo cargar varios empleados a la vez?
+Sí. La carga masiva admite archivos CSV o XLSX de hasta 2.000 filas por lote. La plantilla oficial se descarga desde el mismo asistente de importación. El sistema valida el archivo antes de escribir cualquier registro: si una fila falla, se rechaza únicamente esa fila y se genera un reporte de errores descargable, sin afectar las filas válidas. Las fechas deben venir en formato AAAA-MM-DD.
+
+¿Qué es un flujo de onboarding?
+Es una secuencia de tareas automáticas que se disparan a partir de la fecha de ingreso. Puede incluir firma de documentos, entrega de equipos, asignación de mentor y cursos de inducción. Se configuran plantillas distintas por país, departamento o tipo de contrato. Una tarea puede asignarse al empleado, a su jefe directo o a un área responsable como TI o Seguridad.
+
+¿El empleado puede completar su información por sí mismo?
+Sí, mediante el portal de autoservicio. El administrador define qué campos son editables por el empleado y cuáles quedan bloqueados. Los cambios en datos sensibles —cuenta bancaria, dirección fiscal, beneficiarios— entran en estado "pendiente de aprobación" y requieren validación de Recursos Humanos antes de impactar la nómina.
+
+
+3. POLÍTICA DE VACACIONES Y TIEMPO LIBRE
+
+¿Cómo se acumulan los días de vacaciones?
+NovaHR admite tres modelos: acumulación mensual proporcional, asignación anual completa al inicio del periodo, y política ilimitada sin saldo. El modelo se define por política, y una organización puede tener varias políticas activas simultáneamente, asignadas por país, antigüedad o categoría de empleado.
+
+¿Los días no usados se pierden al terminar el año?
+Depende de la regla de arrastre configurada. Las opciones son: sin arrastre, arrastre total, o arrastre con tope de días y fecha límite de uso. Cuando existe fecha límite, el sistema notifica al empleado y a su jefe 30 y 7 días antes del vencimiento. Los días vencidos se descuentan automáticamente durante el proceso nocturno del primer día del periodo siguiente.
+
+¿Quién aprueba una solicitud de vacaciones?
+Por defecto, el jefe directo registrado en el organigrama. Se pueden configurar cadenas de hasta tres niveles de aprobación, y reglas condicionales como "solicitudes de más de 10 días hábiles requieren aprobación adicional del director de área". Si un aprobador no responde en el plazo definido, la solicitud puede escalar automáticamente al siguiente nivel.
+
+¿Se puede solicitar medio día?
+Sí, siempre que la política tenga habilitada la granularidad de media jornada. Las políticas configuradas en horas permiten solicitudes desde una hora. La granularidad no puede cambiarse una vez que existen solicitudes registradas en el periodo activo.
+
+¿Cómo veo quién está ausente esta semana?
+En Ausencias > Calendario de equipo. Muestra ausencias aprobadas, pendientes y festivos del calendario laboral correspondiente. Los jefes ven a su equipo directo e indirecto; Recursos Humanos ve toda la organización. El calendario se exporta a formato iCal para sincronizarlo con Google Calendar u Outlook.
+
+
+4. LICENCIAS, INCAPACIDADES Y AUSENCIAS ESPECIALES
+
+¿Qué tipos de licencia soporta la plataforma?
+Además de vacaciones, existen tipos preconfigurados para incapacidad médica, licencia de maternidad, licencia de paternidad, luto, matrimonio, estudios, permiso no remunerado y días de compensación. Cada organización puede crear tipos personalizados con sus propias reglas de acumulación, documentación requerida y tratamiento en nómina.
+
+¿Se puede exigir un documento de respaldo?
+Sí. Un tipo de ausencia puede marcarse como "requiere adjunto", con formatos permitidos PDF, JPG y PNG, y un tamaño máximo de 10 MB por archivo. También puede definirse un umbral: por ejemplo, exigir certificado médico solo a partir del tercer día consecutivo de incapacidad.
+
+¿Cómo se relacionan las licencias con la nómina?
+Cada tipo de ausencia se vincula a un concepto de nómina que determina si el tiempo es pagado, no pagado o pagado parcialmente por un tercero, como una entidad de seguridad social. Esta configuración se hace una sola vez en Nómina > Conceptos y afecta a todos los periodos futuros, nunca de forma retroactiva a periodos ya cerrados.
+
+
+5. NÓMINA Y PAGOS
+
+¿Cuál es el ciclo de nómina?
+La plataforma soporta ciclos mensual, quincenal, catorcenal y semanal. El ciclo se define por grupo de nómina, de modo que una misma organización puede pagar mensualmente a personal administrativo y quincenalmente a personal operativo.
+
+¿Qué significa "cerrar" un periodo de nómina?
+El cierre congela novedades, ausencias y variables del periodo, calcula los valores definitivos y genera los recibos. Después del cierre no se pueden editar los datos de origen; cualquier corrección se registra como ajuste en el periodo siguiente o mediante una nómina de reproceso. El cierre requiere permiso de rol Administrador de Nómina y queda registrado en la bitácora de auditoría con usuario, fecha y hora.
+
+¿Cuándo puede el empleado ver su recibo de pago?
+Los recibos quedan disponibles en el portal de autoservicio inmediatamente después del cierre, salvo que el administrador programe una fecha de publicación posterior. Los recibos históricos permanecen accesibles durante toda la relación laboral y por 24 meses después de la fecha de salida.
+
+¿La plataforma transfiere el dinero a los empleados?
+No. NovaHR calcula la nómina y genera el archivo de dispersión bancaria en los formatos requeridos por las entidades financieras soportadas. La transferencia efectiva la ejecuta el banco de la empresa. NovaHR no es una entidad de pagos ni custodia fondos de clientes.
+
+
+6. BENEFICIOS Y COMPENSACIÓN VARIABLE
+
+¿Cómo se registran bonos y comisiones?
+Como novedades variables del periodo, cargadas manualmente, por importación o vía API antes del cierre. Cada concepto variable puede configurarse como base gravable o no gravable, lo que determina su impacto en las deducciones calculadas.
+
+¿Se pueden manejar beneficios flexibles?
+Sí. El módulo de beneficios permite definir un presupuesto anual por empleado y un catálogo de opciones —seguro complementario, gimnasio, formación, días adicionales— con ventanas de elección abiertas en fechas determinadas. Las elecciones del empleado generan automáticamente los descuentos o asignaciones correspondientes en el siguiente periodo de nómina.
+
+
+7. DESEMPEÑO Y EVALUACIONES
+
+¿Qué tipos de evaluación existen?
+Autoevaluación, evaluación de jefe, evaluación de pares y 360 grados. Un ciclo de evaluación combina uno o varios de estos formularios con fechas de apertura y cierre, y puede aplicarse a toda la organización o a segmentos específicos.
+
+¿Las evaluaciones son anónimas?
+Las evaluaciones de pares y las de 360 grados pueden configurarse como anónimas. En ese caso, el evaluado ve las respuestas agregadas pero no la identidad del evaluador. Para evitar la reidentificación, los resultados anónimos solo se publican cuando existen al menos tres respuestas recibidas.
+
+¿Se pueden fijar objetivos por empleado?
+Sí, con metodología OKR o por objetivos SMART. Los objetivos admiten peso porcentual, fecha límite y avance manual o calculado a partir de una métrica integrada. El avance de un objetivo de equipo se calcula como el promedio ponderado de sus objetivos hijos.
+
+
+8. SEGURIDAD DE LA INFORMACIÓN Y PRIVACIDAD
+
+¿Dónde se almacenan los datos?
+En centros de datos de la región contratada: Estados Unidos (us-east), Unión Europea (eu-central) o Sudamérica (sa-east). La región se elige durante la implementación y no puede modificarse después sin un proceso de migración asistida, que toma entre cinco y diez días hábiles.
+
+¿Cómo se protegen los datos?
+Los datos se cifran en tránsito con TLS 1.3 y en reposo con AES-256. Las contraseñas se almacenan con hashing bcrypt y nunca en texto plano. Los respaldos se realizan de forma incremental cada hora y completa cada 24 horas, con retención de 35 días.
+
+¿NovaHR cumple con normativas de protección de datos?
+La plataforma cuenta con certificación SOC 2 Tipo II e ISO/IEC 27001, y ofrece acuerdos de tratamiento de datos alineados con GDPR y con la legislación local de protección de datos personales de los países donde opera. El informe de auditoría más reciente se entrega bajo acuerdo de confidencialidad a solicitud del cliente.
+
+¿Se puede exigir autenticación de dos factores?
+Sí. El administrador puede hacerla obligatoria para toda la organización o solo para roles con acceso a información sensible. Se admite aplicación de códigos temporales (TOTP) y llaves de seguridad físicas. El envío de códigos por SMS fue descontinuado en enero de 2026 por razones de seguridad.
+
+¿Qué es el inicio de sesión único?
+Es la integración con un proveedor de identidad corporativo mediante SAML 2.0 u OpenID Connect. Está disponible en los planes Business y Enterprise. Cuando está activo, el aprovisionamiento y desaprovisionamiento de usuarios puede sincronizarse automáticamente mediante SCIM.
+
+
+9. ROLES Y PERMISOS
+
+¿Qué roles existen por defecto?
+Empleado, Jefe directo, Analista de Recursos Humanos, Administrador de Nómina, Administrador de la Organización y Auditor. El rol Auditor tiene acceso de solo lectura a la bitácora y a los reportes, sin capacidad de modificar registros.
+
+¿Puedo crear roles personalizados?
+Sí, en los planes Business y Enterprise. Un rol personalizado se compone de permisos granulares por módulo y acción (ver, crear, editar, aprobar, exportar), y puede limitarse por alcance: un país, una unidad de negocio o un centro de costo específico.
+
+¿Quién puede ver los salarios?
+Únicamente los roles con el permiso explícito de "ver compensación". Los jefes directos no lo tienen habilitado por defecto; debe otorgarse de forma deliberada. Toda consulta y exportación de información salarial queda registrada en la bitácora de auditoría.
+
+
+10. INTEGRACIONES Y API
+
+¿Qué integraciones nativas existen?
+Slack y Microsoft Teams para notificaciones y solicitudes de ausencia, Google Workspace y Microsoft Entra ID para identidad, y conectores contables para exportar el asiento de nómina. Las integraciones se activan desde Configuración > Integraciones y requieren rol de Administrador de la Organización.
+
+¿Existe una API pública?
+Sí, una API REST versionada con autenticación por token de portador. El límite de uso es de 600 solicitudes por minuto por organización en el plan Business y 3.000 en Enterprise. Las respuestas paginadas devuelven un máximo de 100 registros por página. Las versiones obsoletas de la API se mantienen operativas durante doce meses después del anuncio de descontinuación.
+
+¿Se pueden recibir notificaciones automáticas de eventos?
+Sí, mediante webhooks. Se pueden suscribir eventos como creación de empleado, aprobación de ausencia, cierre de nómina y baja de empleado. Si el endpoint del cliente no responde con código 2xx, el sistema reintenta con retroceso exponencial hasta cinco veces durante 24 horas.
+
+
+11. SOPORTE TÉCNICO Y NIVELES DE SERVICIO
+
+¿Cómo contacto a soporte?
+Por el chat dentro de la plataforma, por correo a soporte@novahr.com, o abriendo un ticket en el centro de ayuda. El soporte telefónico está disponible solo para clientes Enterprise y para incidentes de severidad 1.
+
+¿Cuáles son los tiempos de respuesta comprometidos?
+Severidad 1, plataforma caída o nómina bloqueada: primera respuesta en 1 hora, atención continua 24/7. Severidad 2, función crítica degradada: 4 horas hábiles. Severidad 3, consulta o error menor: 1 día hábil. Severidad 4, solicitud de mejora: 3 días hábiles. El horario hábil de soporte es de lunes a viernes, de 07:00 a 20:00 hora de Bogotá.
+
+¿Qué disponibilidad garantiza el contrato?
+El acuerdo de nivel de servicio establece una disponibilidad mensual del 99,9% para los planes Business y Enterprise, excluyendo el mantenimiento programado. Si el incumplimiento se sostiene, el cliente puede solicitar créditos de servicio dentro de los 30 días siguientes al cierre del mes afectado.
+
+¿Qué hago si un cálculo de nómina parece incorrecto?
+Antes de abrir un ticket, verificar la configuración del concepto involucrado, las novedades cargadas en el periodo y el calendario laboral aplicado al empleado. Si la inconsistencia persiste, adjuntar al ticket el identificador del empleado, el periodo afectado y el valor esperado con su justificación. Los casos de nómina se clasifican como severidad 2 salvo que impidan el cierre del periodo.
+
+
+12. FACTURACIÓN, PLANES Y CANCELACIÓN
+
+¿Cómo se calcula la factura mensual?
+Se cobra por empleado activo al último día del ciclo de facturación, más los módulos adicionales contratados. Un empleado dado de baja durante el mes se cobra de forma proporcional a los días activos. Los empleados en estado inactivo o en licencia no remunerada prolongada no se facturan.
+
+¿Qué métodos de pago se aceptan?
+Tarjeta de crédito, débito automático y transferencia bancaria con factura a 30 días para contratos anuales. Los contratos anuales pagados por adelantado reciben un descuento del 15% frente a la facturación mensual.
+
+¿Qué pasa si un pago falla?
+El sistema reintenta el cobro los días 3, 7 y 14 después del vencimiento. A partir del día 21 la cuenta pasa a modo de solo lectura: los empleados pueden consultar información, pero no se pueden ejecutar cierres de nómina ni crear registros nuevos. La suspensión total ocurre a los 45 días.
+
+¿Cómo cancelo el servicio?
+Con solicitud escrita del contacto contractual y 30 días de preaviso. Al finalizar el contrato, el cliente dispone de 60 días para exportar toda su información en formato CSV y los documentos en un archivo comprimido. Transcurrido ese plazo, los datos se eliminan de forma irreversible de los sistemas productivos en un máximo de 30 días adicionales, y de los respaldos al vencer el ciclo de retención de 35 días.
+
+¿Se puede cambiar de plan a mitad de contrato?
+Sí. La mejora de plan aplica de inmediato y se cobra prorrateada. La reducción de plan aplica al inicio del siguiente ciclo de facturación y puede implicar la pérdida de funcionalidades como roles personalizados o inicio de sesión único.
+
+
+13. REPORTES Y ANALÍTICA
+
+¿Qué reportes vienen incluidos?
+Rotación, ausentismo, costo de nómina por centro de costo, distribución demográfica, tiempo de contratación y avance de objetivos. Todos admiten filtros por periodo, unidad organizacional y ubicación, y se exportan a CSV, XLSX y PDF.
+
+¿Puedo programar el envío automático de un reporte?
+Sí. Un reporte puede programarse con frecuencia diaria, semanal o mensual, enviándose por correo a una lista de destinatarios. Los destinatarios reciben únicamente los datos que su rol les permite ver, aunque quien programó el envío tenga un alcance mayor.
+
+¿Con qué frecuencia se actualizan los tableros?
+Los tableros operativos se actualizan en tiempo real. Los tableros analíticos con cálculos agregados se recalculan cada seis horas, y la última hora de actualización se muestra en la esquina inferior del tablero.
+
+
+14. SALIDA DE EMPLEADOS Y OFFBOARDING
+
+¿Qué ocurre al registrar la salida de un empleado?
+Se dispara el flujo de offboarding configurado: revocación de accesos, devolución de equipos, entrevista de salida y liquidación. El acceso del empleado a la plataforma se revoca a las 23:59 del último día laboral, salvo que se habilite el acceso extendido al portal de recibos.
+
+¿El empleado conserva acceso a sus recibos después de salir?
+Sí, si la organización habilita el acceso extendido. En ese caso el ex empleado mantiene una cuenta de alcance reducido durante 24 meses, con acceso únicamente a sus recibos de pago y certificados laborales históricos.
+
+¿Se puede reactivar a un empleado que regresa?
+Sí. La reincorporación conserva el historial previo y crea un nuevo periodo de vinculación. La antigüedad para efectos de acumulación de beneficios puede configurarse como continua o reiniciada, según la política de la organización.
